@@ -65,15 +65,7 @@ jobs:
         run: npm ci
 
       - name: Run tests
-        run: npm run test -- --run
-
-      - name: Upload coverage
-        uses: codecov/codecov-action@v4
-        if: always()
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./coverage/lcov.info
-          fail_ci_if_error: false
+        run: npm test
 
   build:
     name: Build
@@ -99,7 +91,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dist
-          path: dist
+          path: |
+            dist
+            dist-server
           retention-days: 7
 
   e2e:

@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import './styles/colors.css';
 
+/* Follow the in-app theme switch instead of the operating system setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   /* Overrides for existing generic aliases used in components */
   --color-primary-50: var(--color-sage-glass);
@@ -182,4 +185,18 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-sage);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sage);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

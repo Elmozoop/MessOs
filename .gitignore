@@ -3,6 +3,8 @@ node_modules/
 
 # Build outputs
 dist/
+dist-server/
+dist-demo/
 build/
 *.local
 
@@ -55,3 +57,6 @@ bundle-analysis/
 # Misc
 *.pem
 .cache/
+
+# Mess database
+data/

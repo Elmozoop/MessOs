@@ -28,6 +28,6 @@
       "@types/*": ["src/types/*"]
     }
   },
-  "include": ["src", "e2e"],
+  "include": ["src", "e2e", "server"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

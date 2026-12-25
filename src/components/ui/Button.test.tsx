@@ -11,16 +11,16 @@ describe('Button', () => {
 
   it('applies variant classes', () => {
     const { rerender } = render(<Button variant="default">Default</Button>);
-    expect(screen.getByRole('button')).toHaveClass('glass-sage');
+    expect(screen.getByRole('button')).toHaveClass('bg-[var(--color-action)]');
 
     rerender(<Button variant="outline">Outline</Button>);
-    expect(screen.getByRole('button')).toHaveClass('border-slate-200');
+    expect(screen.getByRole('button')).toHaveClass('border');
 
     rerender(<Button variant="ghost">Ghost</Button>);
-    expect(screen.getByRole('button')).toHaveClass('hover:bg-slate-50');
+    expect(screen.getByRole('button')).toHaveClass('hover:bg-[var(--color-hover)]');
 
     rerender(<Button variant="danger">Danger</Button>);
-    expect(screen.getByRole('button')).toHaveClass('glass-rose');
+    expect(screen.getByRole('button')).toHaveClass('bg-[var(--color-decline)]');
   });
 
   it('applies size classes', () => {

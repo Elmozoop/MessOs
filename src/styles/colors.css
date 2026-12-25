@@ -47,7 +47,7 @@
   /* ── Text ── */
   --color-text-primary: #1a1a2e;
   --color-text-secondary: #4a4a6a;
-  --color-text-muted: #8a8aaa;
+  --color-text-muted: #66668a;
   --color-text-inverse: #ffffff;
 
   /* ── Borders ── */
@@ -77,6 +77,23 @@
   --glass-border: 1px solid rgba(255, 255, 255, 0.85);
   --glass-shadow: 0 4px 32px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
 
+  /* ── Interface ── */
+  --color-action: #2f7d4b;
+  --color-decline: #a8483f;
+  --color-sage-text: #2a6e42;
+  --color-line: rgba(26, 26, 46, 0.1);
+  --color-hover: rgba(26, 26, 46, 0.07);
+  --color-field: rgba(255, 255, 255, 0.8);
+  --color-field-border: rgba(26, 26, 46, 0.18);
+  --color-drawer: #ffffff;
+  --gradient-feature: linear-gradient(135deg, #2f7d4b 0%, #2c6f94 100%);
+
+  /* ── Charts (checked for colour-blind separation on --chart-surface) ── */
+  --chart-surface: #ffffff;
+  --chart-1: #3a9a5c;
+  --chart-2: #8a6ed4;
+  --chart-3: #d9822b;
+
   /* ── Semantic Aliases ── */
   --color-primary: var(--color-sage);
   --color-primary-lt: var(--color-sage-light);
@@ -92,20 +109,44 @@
   --color-highlight-lt: var(--color-peach-light);
 }
 
+/* Dark theme: same roles, different values */
+.dark {
+  color-scheme: dark;
+
+  --color-surface: rgba(30, 31, 43, 0.6);
+  --color-text-primary: #f1f2f8;
+  --color-text-secondary: #c3c5d6;
+  --color-text-muted: #9a9cb5;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-sage-text: #9ddcaa;
+  --color-line: rgba(255, 255, 255, 0.12);
+  --color-hover: rgba(255, 255, 255, 0.09);
+  --color-field: rgba(255, 255, 255, 0.06);
+  --color-field-border: rgba(255, 255, 255, 0.2);
+  --color-drawer: #1e1f2b;
+  --color-bg-canvas: linear-gradient(140deg, #161722 0%, #17211f 45%, #1b1b2b 100%);
+  --glass-fill: rgba(30, 31, 43, 0.85);
+  --glass-edge: rgba(255, 255, 255, 0.1);
+  --glass-drop: 0 4px 24px rgba(0, 0, 0, 0.25);
+
+  --chart-surface: #1e1f2b;
+  --chart-1: #3f9d61;
+  --chart-2: #8f74d8;
+  --chart-3: #cf7a2a;
+}
+
 /* ─────────────────────────────────────────────
    2. GLASS UTILITY CLASSES
    ───────────────────────────────────────────── */
 
 /* Base glass */
 .glass {
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--glass-fill, rgba(255, 255, 255, 0.72));
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--glass-edge, rgba(255, 255, 255, 0.85));
   border-radius: 20px;
-  box-shadow:
-    0 4px 32px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+  box-shadow: var(--glass-drop, 0 4px 32px rgba(0, 0, 0, 0.06));
 }
 
 /* Tinted glass variants */
@@ -168,15 +209,7 @@
    3. BACKGROUND UTILITY
    ───────────────────────────────────────────── */
 .bg-canvas {
-  background: linear-gradient(
-    140deg,
-    #ffffff 0%,
-    #f0faf2 20%,
-    #fff0f5 40%,
-    #eef5ff 60%,
-    #fefae8 80%,
-    #f5eeff 100%
-  );
+  background: var(--color-bg-canvas);
   background-attachment: fixed;
 }
 
