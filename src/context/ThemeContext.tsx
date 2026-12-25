@@ -6,15 +6,20 @@ interface ThemeProviderProps {
   children: ReactNode;
 }
 
+const STORAGE_KEY = 'mess-theme';
+
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>(() =>
+    localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark'
+  );
 
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
+    localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
   const toggleTheme = () => {

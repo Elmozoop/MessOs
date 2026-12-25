@@ -9,7 +9,7 @@ import prettierPlugin from 'eslint-plugin-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['dist', 'node_modules', 'coverage', 'test-results', 'playwright-report', 'bundle-analysis', '*.config.ts', '*.config.js', 'vite.config.js', 'vitest.config.ts', 'playwright.config.ts']),
+  globalIgnores(['dist', 'dist-server', 'dist-demo', 'node_modules', 'coverage', 'test-results', 'playwright-report', 'bundle-analysis', '*.config.ts', '*.config.js', 'vite.config.js', 'vitest.config.ts', 'playwright.config.ts']),
   ...tseslint.configs.recommendedTypeChecked,
   {
     files: ['**/*.{ts,tsx,js,jsx}'],
@@ -20,7 +20,7 @@ export default defineConfig([
         ecmaVersion: 'latest',
         ecmaFeatures: { jsx: true },
         sourceType: 'module',
-        project: ['./tsconfig.json', './tsconfig.node.json'],
+        project: ['./tsconfig.json'],
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -30,7 +30,7 @@ export default defineConfig([
       },
       'import/resolver': {
         typescript: {
-          project: ['./tsconfig.json', './tsconfig.node.json'],
+          project: ['./tsconfig.json'],
         },
         node: {
           extensions: ['.ts', '.tsx', '.js', '.jsx'],
@@ -93,7 +93,10 @@ export default defineConfig([
       '@typescript-eslint/consistent-type-imports': 'error',
       'react-refresh/only-export-components': [
         'warn',
-        { allowConstantExport: true },
+        {
+          allowConstantExport: true,
+          allowExportNames: ['cn_local', 'useSession', 'useLoadedSession', 'useTheme'],
+        },
       ],
       'react-hooks/exhaustive-deps': 'warn',
     },

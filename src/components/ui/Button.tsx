@@ -17,13 +17,11 @@ interface ButtonProps {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'default', size = 'default', children, ...props }, ref) => {
     const variants = {
-      default:
-        'glass-sage shadow-[0_8px_24px_-8px_#B5C9B7] hover:-translate-y-0.5 transition-all text-[#2c402e] font-semibold border border-white/40',
+      default: 'bg-[var(--color-action)] text-white font-bold hover:brightness-110',
       outline:
-        'border border-slate-200 text-slate-500 bg-white shadow-sm hover:border-[var(--color-sage)] hover:text-[var(--color-sage)] hover:shadow-[0_4px_12px_-4px_#B5C9B7] transition-all',
-      ghost: 'hover:bg-slate-50 text-slate-500 hover:text-slate-700 transition-all',
-      danger:
-        'glass-rose shadow-[0_8px_24px_-8px_#E8C4C4] hover:-translate-y-0.5 transition-all text-[#5a2a2a] font-semibold border border-white/40',
+        'border border-[var(--color-field-border)] bg-[var(--color-field)] text-[var(--color-text-primary)] hover:border-[var(--color-sage)]',
+      ghost: 'text-[var(--color-text-secondary)] hover:bg-[var(--color-hover)]',
+      danger: 'bg-[var(--color-decline)] text-white font-bold hover:brightness-110',
     };
 
     const sizes = {
@@ -43,7 +41,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...motionProps}
         ref={ref}
         className={cn_local(
-          'inline-flex items-center justify-center rounded-xl font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
+          'inline-flex cursor-pointer items-center justify-center rounded-xl font-medium transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
           variants[variant],
           sizes[size],
           className

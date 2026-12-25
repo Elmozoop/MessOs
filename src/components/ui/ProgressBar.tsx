@@ -11,7 +11,7 @@ export function ProgressBar({ progress, className, indicatorClassName }: Progres
   return (
     <div
       className={cn_local(
-        'h-3 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700',
+        'h-3 w-full overflow-hidden rounded-full bg-[var(--color-hover)]',
         className
       )}
     >

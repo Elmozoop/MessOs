@@ -2,282 +2,100 @@
 
 # Smart Mess
 
-**Hostel Food Waste Management System**
-
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=FFD62E)](https://vitejs.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion)
-[![Recharts](https://img.shields.io/badge/Recharts-EF6C00?style=for-the-badge&logo=recharts&logoColor=white)](https://recharts.org)
-[![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev)
-[![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](https://playwright.dev)
-
-_A modern, high-tech platform designed to drastically reduce hostel food wastage by optimizing meal preparation through real-time student confirmations._ 🌿✨
+**Hostels waste food because the kitchen has to guess who's coming. Smart Mess asks.**
 
 </div>
 
----
+Students say whether they're eating each meal. When answers close, the kitchen sees how many people to cook for and how many kilos of each dish that means. Staff record what was served and wasted, and the forecast learns from it.
 
-## The Vision
+## What it does
 
-Every day, hostels waste incredible amounts of food simply because they don't know exactly how many students will be eating. **Smart Mess** solves this by providing a gorgeous, seamless interface for students to confirm their meals, giving mess staff the exact data they need to cook the right amount.
+**Students**
 
-## Core Features
+- Answer for any meal in the next seven days, change their mind until the deadline, or skip a whole day at once
+- See the menu, serving times and how long is left to answer
+- See how often they answer and roughly how much food their skips saved
 
-| Feature                  | Description                                                                                                                        |
-| :----------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
-| **📱 Student Dashboard** | A highly responsive, mobile-first interface for students to easily confirm or skip upcoming meals with a single tap.               |
-| **💻 Admin Portal**      | A powerful desktop dashboard for mess staff to track exact required food quantities based on real-time data.                       |
-| **📊 Smart Analytics**   | Visual data insights with Recharts: attendance trends, model accuracy bars, waste breakdown pie charts, and cost savings tracking. |
-| **🎨 Premium UI/UX**     | Glassmorphism design with CSS variables, fluid Framer Motion animations, animated navigation indicators, and a sleek dark mode.    |
-| **🤖 AI Predictions**    | Machine learning powered attendance forecasting for smarter meal planning and inventory management.                                |
-| **♻️ Waste Logging**     | End-of-day waste tracking with categorized breakdowns and historical trends.                                                       |
-| **🌙 Theme System**      | Full light/dark mode support with CSS custom properties and system preference detection.                                           |
+**Mess staff**
 
----
+- Live counts per meal: eating, skipping, no answer yet
+- A cooking plan: expected headcount, and kilos per dish from the portion sizes in the menu
+- Record people served, plate waste, leftovers and kitchen scraps
+- Charts of waste per day and of forecast against actual headcount
+- Weekly menu, serving times, answer deadlines, student accounts and staff access
 
-## Tech Stack
+## Try it with demo data
 
-| Category            | Technologies                                                  |
-| :------------------ | :------------------------------------------------------------ |
-| **Framework**       | React 19, TypeScript 5, Vite 7                                |
-| **Styling**         | Tailwind CSS 4, CSS Variables, CSS Grid/Flexbox               |
-| **Animations**      | Framer Motion 11 (layout animations, gestures, transitions)   |
-| **Charts**          | Recharts 2 (Area, Bar, Pie, ResponsiveContainer, Tooltip)     |
-| **Routing**         | React Router 7 (data routes, lazy loading)                    |
-| **Icons**           | Lucide React                                                  |
-| **State**           | React Context API + useReducer                                |
-| **Testing**         | Vitest 2 (unit), Playwright 1.64 (E2E), React Testing Library |
-| **Linting**         | ESLint 9, TypeScript ESLint, Prettier 3, Husky 9, lint-staged |
-| **Bundle Analysis** | vite-plugin-bundle-analyzer                                   |
-
----
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── layout/          # MainLayout, SidebarContent, MobileDrawer
-│   └── ui/              # Button, Card, Badge, ProgressBar (with tests)
-├── context/
-│   ├── DataContext.tsx  # Global state: meals, stats, waste, predictions
-│   └── ThemeContext.tsx # Light/dark theme management
-├── pages/
-│   ├── AdminDashboard.tsx    # Admin portal with full analytics
-│   ├── StudentApp.tsx        # Student mobile app shell
-│   ├── admin/
-│   │   └── Dashboard.tsx     # Admin charts, stats, waste logging
-│   └── student/
-│       └── StudentDashboard.tsx
-├── styles/
-│   └── colors.css       # CSS custom properties (light/dark themes)
-├── lib/
-│   └── utils.js         # cn() utility (clsx + tailwind-merge)
-├── types/
-│   ├── api.ts           # API response types
-│   ├── data.ts          # Domain types (stats, waste, predictions)
-│   ├── theme.ts         # Theme types
-│   └── index.ts         # Barrel exports
-└── test/
-    └── setup.ts         # Vitest globals, testing-library config
-```
-
----
-
-## 🚦 Getting Started
-
-### Prerequisites
-
-- Node.js 20+
-- npm 10+ (or pnpm/yarn)
-
-### Clone & Install
+Needs Node.js 20.12 or newer.
 
 ```bash
 git clone https://github.com/Elmozoop/MessOs.git
 cd MessOs
 npm install
+npm run demo:seed
+npm run demo
 ```
 
-### Development
+Open http://localhost:5173. The seed command prints a staff login and a student login. The demo hostel, its 120 students and its four weeks of history are invented, and they live in their own file, `data/demo.db`.
+
+## Run it for a real mess
 
 ```bash
-# Start dev server (Vite HMR)
-npm run dev
+npm install
+npm run build
+npm start
+```
 
-# Type-check only
+1. Open http://localhost:3000 and enter the setup code printed in the terminal. This creates the first staff account.
+2. Fill in **Weekly menu**. There's a sample week to start from.
+3. Check serving times and deadlines in **Settings**.
+4. Share the join code from **Settings** so students can create accounts.
+
+Phones on the same Wi-Fi can use the network address printed at startup. To open it to the internet, put it behind HTTPS.
+
+| Variable              | Default             | Purpose                                                       |
+| :-------------------- | :------------------ | :------------------------------------------------------------ |
+| `PORT`                | `3000`              | Port for `npm start`                                          |
+| `DATABASE_URL`        | `file:data/mess.db` | SQLite file, or a hosted libSQL database such as `libsql://…` |
+| `DATABASE_AUTH_TOKEN` |                     | Token for a hosted database                                   |
+| `SETUP_CODE`          | generated           | Set your own first-run code instead of reading the log        |
+
+Everything is stored in `data/mess.db`. Stop the server and copy the `data` folder to back it up.
+
+## How the forecast works
+
+It's arithmetic, not a trained model:
+
+> expected = students who said yes + (students who didn't answer × the share of them who usually turn up)
+
+That share comes from recorded headcounts of the same meal over the past eight weeks. Weekdays are compared with weekdays and weekends with weekends once there are three of them. Until three such meals are recorded, it assumes everyone who hasn't answered will come, so the kitchen never runs short because of missing data. The Kitchen page always states what a number is based on, and Insights shows how far off it has been.
+
+## Development
+
+```bash
+npm run dev        # app and API on http://localhost:5173
 npm run typecheck
-
-# Run linter
 npm run lint
-
-# Run tests (watch mode)
-npm run test
-
-# Run tests with UI
-npm run test:ui
-
-# Run E2E tests
-npm run test:e2e
+npm test           # server rules and components
+npm run test:e2e   # builds the app and runs the full flow in a browser
 ```
 
-### Production Build
+The browser test needs `npx playwright install chromium` once, or set `PW_CHANNEL=chrome` to use the Chrome you have.
 
-```bash
-# Type-check + build
-npm run build
-
-# Preview production build
-npm run preview
-
-# Analyze bundle size
-npm run analyze
+```
+server/          API (Hono), database (SQLite through libSQL), forecast, demo data
+src/types/api.ts The contract shared by the server and the app
+src/pages/       Student, staff and login screens (React, Tailwind CSS, Recharts)
+e2e/             Browser test
 ```
 
----
+## Not built yet
 
-## Available Scripts
-
-| Command                 | Description                         |
-| :---------------------- | :---------------------------------- |
-| `npm run dev`           | Start development server with HMR   |
-| `npm run build`         | Type-check and build for production |
-| `npm run preview`       | Preview production build locally    |
-| `npm run lint`          | Run ESLint with auto-fix            |
-| `npm run typecheck`     | Run TypeScript compiler check       |
-| `npm run test`          | Run Vitest unit tests               |
-| `npm run test:ui`       | Run Vitest with browser UI          |
-| `npm run test:coverage` | Generate coverage report            |
-| `npm run test:e2e`      | Run Playwright E2E tests            |
-| `npm run analyze`       | Analyze production bundle size      |
-| `npm run prepare`       | Install Husky git hooks             |
-
----
-
-## Key Implementation Details
-
-### Admin Dashboard (`src/pages/admin/Dashboard.tsx`)
-
-- **StatCards** with hover animations and highlight variants
-- **Attendance Trend**: Dual-axis AreaChart (waste kg + attendance)
-- **Model Accuracy**: Vertical grouped BarChart (predicted vs actual)
-- **Waste Breakdown**: Donut PieChart with center percentage display
-- **Food Recommendations**: AI-driven quantity calculations per dish
-- **Waste Logging**: Form with validation, success animation
-
-### Responsive Layout (`src/components/layout/MainLayout.tsx`)
-
-- Collapsible sidebar (260px desktop, drawer on mobile)
-- Animated active nav indicator (`layoutId` with Framer Motion)
-- Logo with branded leaf icon and gradient badge
-- Bottom navigation section with settings/help
-- Mobile-first breakpoint at `lg:` (1024px)
-
-### Theme System (`src/context/ThemeContext.tsx`)
-
-- CSS custom properties in `src/styles/colors.css`
-- System preference detection (`prefers-color-scheme`)
-- Persisted to `localStorage`
-- Zero-flash SSR-safe initialization
-
-### Data Layer (`src/context/DataContext.tsx`)
-
-- Mock data for development (replace with API calls)
-- Types: `AdminMealStats`, `WasteDataPoint`, `FoodRecommendation`
-- Actions: `logDailyWaste`, `toggleMealConfirmation`
-- Ready for React Query / SWR integration
-
----
-
-## Testing Strategy
-
-### Unit Tests (Vitest + React Testing Library)
-
-- Component rendering and props
-- Context provider consumers
-- Utility functions (`cn`, formatters)
-- User interactions (click, input, form submit)
-
-### E2E Tests (Playwright)
-
-- Admin dashboard load and chart rendering
-- Student meal confirmation flow
-- Theme toggle persistence
-- Mobile responsive behavior
-- Accessibility (axe-core integration)
-
----
-
-## Deployment
-
-### Static Hosting (Vercel/Netlify/Cloudflare Pages)
-
-```bash
-npm run build
-# Deploy dist/ folder
-```
-
-### Docker
-
-```dockerfile
-FROM node:20-alpine AS builder
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-FROM nginx:alpine
-COPY --from=builder /app/dist /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-EXPOSE 80
-```
-
----
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feat/amazing-feature`
-3. Make your changes with tests
-4. Run `npm run lint` and `npm run test`
-5. Commit with conventional commits: `git commit -m 'feat: add amazing feature'`
-6. Push and open a Pull Request
-
-### Commit Convention
-
-- `feat:` – new feature
-- `fix:` – bug fix
-- `docs:` – documentation changes
-- `style:` – formatting, missing semicolons
-- `refactor:` – code restructuring
-- `test:` – adding tests
-- `chore:` – build process, dependencies
-
----
+- One-off menu changes for a single date, such as a festival dinner
+- Reminders before answers close
+- Counting people served by QR code instead of by hand
+- Password reset by email. Staff can reset a password from **People**.
 
 ## License
 
-MIT License – feel free to use this for your own hostel mess! 🍚
-
----
-
-## Acknowledgments
-
-- **Recharts** for beautiful, composable charts
-- **Framer Motion** for buttery-smooth animations
-- **Tailwind CSS** for utility-first styling
-- **Lucide** for clean, consistent icons
-- **Vite** for lightning-fast development
-
----
-
-<div align="center">
-
-**Built with ❤️ for reducing food waste in hostels everywhere**
-
-[Report Bug](https://github.com/Elmozoop/MessOs/issues) · [Request Feature](https://github.com/Elmozoop/MessOs/issues)
-
-</div>
+MIT
